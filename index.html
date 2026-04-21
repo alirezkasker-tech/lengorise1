@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LingoRise — تعليم الإنجليزية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+:root {
+  --blue: #2563eb;
+  --blue-d: #1d4ed8;
+  --blue-l: #eff6ff;
+  --blue-m: #dbeafe;
+  --ink: #0f172a;
+  --ink2: #334155;
+  --ink3: #64748b;
+  --border: #e2e8f0;
+  --white: #ffffff;
+  --bg: #f8fafc;
+  --gold: #f59e0b;
+  --r: 12px;
+  --r2: 20px;
+  --t: 0.22s ease;
+}
+body { font-family: 'Cairo', sans-serif; background: var(--white); color: var(--ink); overflow-x: hidden; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 64px; display: flex; align-items: center; padding: 0 6%;
+  background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border); transition: box-shadow var(--t);
+}
+nav.sc { box-shadow: 0 2px 16px rgba(0,0,0,0.07); }
+.logo { font-size: 1.3rem; font-weight: 800; color: var(--ink); text-decoration: none; }
+.logo em { color: var(--blue); font-style: normal; }
+.nav-links { display: flex; align-items: center; gap: 1.75rem; list-style: none; margin-right: auto; margin-left: 1.5rem; }
+.nav-links a { color: var(--ink2); text-decoration: none; font-size: 0.88rem; font-weight: 600; transition: color var(--t); }
+.nav-links a:hover { color: var(--blue); }
+.btn { padding: 9px 20px; border-radius: 8px; font-family: 'Cairo', sans-serif; font-size: 0.88rem; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: all var(--t); border: none; }
+.btn-p { background: var(--blue); color: var(--white); }
+.btn-p:hover { background: var(--blue-d); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(37,99,235,0.28); }
+.btn-o { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+.btn-o:hover { background: var(--blue-l); }
+.nt { display: none; flex-direction: column; gap: 4px; background: none; border: none; cursor: pointer; margin-right: auto; }
+.nt span { display: block; width: 22px; height: 2px; background: var(--ink); border-radius: 2px; transition: all var(--t); }
+.mob { display: none; position: fixed; top: 64px; left: 0; right: 0; z-index: 99; background: var(--white); border-bottom: 1px solid var(--border); padding: 1.25rem 6%; flex-direction: column; gap: 0.25rem; }
+.mob.open { display: flex; }
+.mob a { color: var(--ink2); text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.mob a:last-child { border: none; }
+
+/* HERO */
+#hero { padding-top: 64px; min-height: 100vh; display: flex; align-items: center; background: linear-gradient(155deg, #eef4ff 0%, #ffffff 55%); }
+.hero-in { max-width: 1180px; margin: 0 auto; padding: 80px 6%; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4rem; }
+.tag { display: inline-flex; align-items: center; gap: 6px; background: var(--blue-l); color: var(--blue); padding: 5px 13px; border-radius: 50px; font-size: 0.8rem; font-weight: 700; margin-bottom: 1.4rem; border: 1px solid var(--blue-m); }
+.tag .dot { width: 7px; height: 7px; background: #22c55e; border-radius: 50%; }
+h1 { font-size: clamp(1.9rem, 3.8vw, 3rem); font-weight: 900; line-height: 1.25; color: var(--ink); margin-bottom: 1.1rem; }
+h1 b { color: var(--blue); font-weight: 900; }
+.sub { font-size: 0.97rem; color: var(--ink3); line-height: 1.8; margin-bottom: 1.9rem; max-width: 460px; }
+.hbtns { display: flex; gap: 0.7rem; flex-wrap: wrap; margin-bottom: 2.2rem; }
+.hstats { display: flex; gap: 2rem; padding-top: 1.4rem; border-top: 1px solid var(--border); }
+.hstat strong { display: block; font-size: 1.45rem; font-weight: 800; color: var(--ink); }
+.hstat span { font-size: 0.78rem; color: var(--ink3); }
+.hero-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--r2); padding: 1.6rem; box-shadow: 0 6px 28px rgba(0,0,0,0.07); }
+.ctop { display: flex; align-items: center; gap: 11px; margin-bottom: 1.4rem; }
+.av { width: 40px; height: 40px; border-radius: 50%; background: var(--blue-l); display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+.ctop strong { display: block; font-size: 0.87rem; color: var(--ink); }
+.ctop span { font-size: 0.75rem; color: var(--ink3); }
+.plist { display: flex; flex-direction: column; gap: 0.85rem; }
+.prow .pl { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 5px; color: var(--ink2); }
+.prow .pl b { font-weight: 700; color: var(--blue); }
+.pt { height: 6px; background: var(--border); border-radius: 10px; overflow: hidden; }
+.pf { height: 100%; border-radius: 10px; background: var(--blue); }
+.pf.g { background: #22c55e; }
+.pf.y { background: var(--gold); }
+
+/* SECTIONS */
+section { padding: 88px 6%; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+.sh { text-align: center; margin-bottom: 3.2rem; }
+.stag { display: inline-block; padding: 4px 13px; background: var(--blue-l); color: var(--blue); border-radius: 50px; font-size: 0.78rem; font-weight: 700; margin-bottom: 0.9rem; border: 1px solid var(--blue-m); }
+h2 { font-size: clamp(1.65rem, 2.8vw, 2.3rem); font-weight: 900; color: var(--ink); margin-bottom: 0.7rem; }
+h2 b { color: var(--blue); }
+.ssub { font-size: 0.94rem; color: var(--ink3); line-height: 1.8; max-width: 500px; margin: 0 auto; }
+
+/* ABOUT */
+#about { background: var(--bg); }
+.ag { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
+.avis { background: var(--blue); border-radius: var(--r2); padding: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+.sk { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 0.9rem 1.1rem; display: flex; align-items: center; gap: 10px; color: var(--white); font-size: 0.86rem; font-weight: 600; transition: background var(--t); }
+.sk:hover { background: rgba(255,255,255,0.18); }
+.sk .ico { font-size: 1.2rem; }
+.sk .lv { margin-right: auto; font-size: 0.75rem; opacity: 0.6; }
+.afeats { display: flex; flex-direction: column; gap: 0.9rem; }
+.af { display: flex; gap: 0.9rem; align-items: flex-start; padding: 1.1rem; background: var(--white); border: 1px solid var(--border); border-radius: var(--r); transition: border-color var(--t), box-shadow var(--t); }
+.af:hover { border-color: #bfdbfe; box-shadow: 0 2px 12px rgba(37,99,235,0.08); }
+.afico { width: 38px; height: 38px; flex-shrink: 0; background: var(--blue-l); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+.aft h4 { font-size: 0.88rem; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+.aft p { font-size: 0.8rem; color: var(--ink3); line-height: 1.6; }
+
+/* LEVELS */
+#levels { background: var(--white); }
+.lg { display: grid; grid-template-columns: repeat(5,1fr); gap: 1rem; }
+.lc { border: 1.5px solid var(--border); border-radius: var(--r); padding: 1.4rem 1.1rem; display: flex; flex-direction: column; gap: 0.7rem; transition: all var(--t); cursor: pointer; position: relative; overflow: hidden; }
+.lc:hover { border-color: var(--blue); box-shadow: 0 4px 18px rgba(37,99,235,0.11); transform: translateY(-4px); }
+.lbar { position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.lnum { font-size: 0.7rem; font-weight: 700; color: var(--ink3); letter-spacing: 1.5px; }
+.lico { font-size: 1.7rem; }
+.lname { font-size: 0.97rem; font-weight: 800; color: var(--ink); }
+.ldesc { font-size: 0.78rem; color: var(--ink3); line-height: 1.6; }
+.lskills { list-style: none; display: flex; flex-direction: column; gap: 3px; }
+.lskills li { font-size: 0.76rem; color: var(--ink3); display: flex; align-items: center; gap: 5px; }
+.lskills li::before { content: '·'; color: var(--blue); font-weight: 900; font-size: 1.1rem; line-height: 0; }
+.lbtn { margin-top: auto; padding: 8px; background: var(--blue-l); color: var(--blue); border: none; border-radius: 8px; font-family: 'Cairo', sans-serif; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all var(--t); width: 100%; }
+.lc:hover .lbtn { background: var(--blue); color: var(--white); }
+
+/* COURSES */
+#courses { background: var(--bg); }
+.tabs { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2.25rem; }
+.tab { padding: 7px 18px; border: 1.5px solid var(--border); border-radius: 8px; background: var(--white); font-family: 'Cairo', sans-serif; font-size: 0.82rem; font-weight: 700; color: var(--ink3); cursor: pointer; transition: all var(--t); }
+.tab:hover { border-color: var(--blue); color: var(--blue); }
+.tab.on { background: var(--blue); border-color: var(--blue); color: var(--white); }
+.cpane { display: none; }
+.cpane.on { display: grid; grid-template-columns: 1fr 1fr; gap: 2.25rem; }
+.pi h3 { font-size: 1.35rem; font-weight: 800; color: var(--ink); margin-bottom: 0.7rem; }
+.pi p { font-size: 0.9rem; color: var(--ink3); line-height: 1.8; margin-bottom: 1.4rem; }
+.mrow { display: grid; grid-template-columns: repeat(4,1fr); gap: 0.7rem; margin-bottom: 1.4rem; }
+.mbox { background: var(--white); border: 1px solid var(--border); border-radius: var(--r); padding: 0.9rem; text-align: center; }
+.mbox strong { display: block; font-size: 1.15rem; font-weight: 800; color: var(--blue); }
+.mbox span { font-size: 0.72rem; color: var(--ink3); }
+.ml { display: flex; flex-direction: column; gap: 0.55rem; }
+.mr { display: flex; align-items: center; gap: 0.7rem; padding: 0.85rem 0.95rem; background: var(--white); border: 1px solid var(--border); border-radius: 10px; transition: border-color var(--t); }
+.mr:hover { border-color: #bfdbfe; }
+.mr h5 { font-size: 0.84rem; font-weight: 700; color: var(--ink); margin-bottom: 1px; }
+.mr small { font-size: 0.74rem; color: var(--ink3); }
+.mbadge { margin-right: auto; padding: 2px 9px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; background: var(--blue-l); color: var(--blue); }
+.ps h4 { font-size: 0.88rem; font-weight: 700; color: var(--ink); margin-bottom: 0.9rem; }
+.psteps { display: flex; flex-direction: column; gap: 0.7rem; }
+.pstep { background: var(--white); border: 1px solid var(--border); border-radius: var(--r); padding: 0.95rem; }
+.sth { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 7px; font-weight: 600; color: var(--ink2); }
+.sth span:last-child { color: var(--blue); }
+.tr { height: 6px; background: var(--bg); border-radius: 10px; overflow: hidden; }
+.fi { height: 100%; border-radius: 10px; background: var(--blue); }
+
+/* FEATURES */
+#features { background: var(--white); }
+.fg { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.25rem; }
+.fc { padding: 1.75rem; border: 1.5px solid var(--border); border-radius: var(--r2); transition: all var(--t); }
+.fc:hover { border-color: #bfdbfe; box-shadow: 0 4px 20px rgba(37,99,235,0.08); transform: translateY(-3px); }
+.fc .ico { width: 44px; height: 44px; background: var(--blue-l); border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; margin-bottom: 1rem; }
+.fc h3 { font-size: 0.97rem; font-weight: 800; color: var(--ink); margin-bottom: 0.45rem; }
+.fc p { font-size: 0.82rem; color: var(--ink3); line-height: 1.7; }
+
+/* TESTIMONIALS */
+#testimonials { background: var(--bg); }
+.tg { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.1rem; }
+.tc { background: var(--white); border: 1px solid var(--border); border-radius: var(--r2); padding: 1.6rem; transition: box-shadow var(--t), transform var(--t); }
+.tc:hover { box-shadow: 0 4px 18px rgba(0,0,0,0.07); transform: translateY(-3px); }
+.tt { display: flex; align-items: center; gap: 9px; margin-bottom: 0.9rem; }
+.tav { width: 38px; height: 38px; border-radius: 50%; background: var(--blue-l); display: flex; align-items: center; justify-content: center; font-size: 0.95rem; }
+.tt h4 { font-size: 0.85rem; font-weight: 700; color: var(--ink); }
+.tt p { font-size: 0.74rem; color: var(--ink3); }
+.stars { color: var(--gold); font-size: 0.8rem; margin-bottom: 0.7rem; }
+.tc blockquote { font-size: 0.84rem; color: var(--ink2); line-height: 1.7; font-style: normal; }
+.ltag { display: inline-block; margin-top: 0.9rem; padding: 3px 9px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; background: var(--blue-l); color: var(--blue); }
+
+/* PRICING */
+#pricing { background: var(--white); }
+.ptog { display: flex; align-items: center; justify-content: center; gap: 0.7rem; margin-bottom: 2.25rem; }
+.tl { font-size: 0.85rem; font-weight: 600; color: var(--ink3); }
+.tl.on { color: var(--blue); }
+.sw { width: 46px; height: 25px; background: var(--blue); border-radius: 13px; position: relative; cursor: pointer; transition: all var(--t); }
+.sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 19px; height: 19px; background: var(--white); border-radius: 50%; transition: transform var(--t); box-shadow: 0 1px 4px rgba(0,0,0,0.2); }
+.sw.on::after { transform: translateX(21px); }
+.spill { padding: 2px 9px; background: #fef3c7; color: #92400e; border-radius: 20px; font-size: 0.73rem; font-weight: 700; }
+.pg { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.1rem; max-width: 860px; margin: 0 auto; }
+.pc { border: 1.5px solid var(--border); border-radius: var(--r2); padding: 1.85rem 1.6rem; text-align: center; transition: all var(--t); position: relative; }
+.pc:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+.pc.pop { background: var(--blue); border-color: var(--blue); }
+.poplbl { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); padding: 3px 14px; background: var(--gold); color: #fff; border-radius: 20px; font-size: 0.72rem; font-weight: 800; white-space: nowrap; }
+.pn { font-size: 0.82rem; font-weight: 700; color: var(--ink3); margin-bottom: 0.45rem; }
+.pop .pn { color: rgba(255,255,255,0.6); }
+.pp { font-size: 2.6rem; font-weight: 900; color: var(--ink); margin-bottom: 0.2rem; font-family: 'DM Sans', sans-serif; }
+.pop .pp { color: var(--white); }
+.pp sup { font-size: 0.95rem; vertical-align: super; }
+.pper { font-size: 0.77rem; color: var(--ink3); margin-bottom: 1.4rem; }
+.pop .pper { color: rgba(255,255,255,0.5); }
+.pfs { list-style: none; text-align: right; margin-bottom: 1.4rem; display: flex; flex-direction: column; gap: 0.55rem; }
+.pfs li { font-size: 0.82rem; color: var(--ink2); display: flex; align-items: center; gap: 6px; }
+.pop .pfs li { color: rgba(255,255,255,0.82); }
+.ck { color: #22c55e; font-weight: 800; }
+.xk { color: var(--border); }
+.pop .xk { color: rgba(255,255,255,0.25); }
+.pbtn { width: 100%; padding: 11px; border-radius: 9px; border: 1.5px solid var(--blue); background: transparent; color: var(--blue); font-family: 'Cairo', sans-serif; font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: all var(--t); }
+.pbtn:hover { background: var(--blue); color: var(--white); }
+.pop .pbtn { background: var(--white); color: var(--blue); border-color: transparent; }
+.pop .pbtn:hover { background: #e0edff; }
+
+/* FAQ */
+#faq { background: var(--bg); }
+.fl { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.7rem; }
+.fi2 { background: var(--white); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; transition: border-color var(--t); }
+.fi2.open { border-color: #bfdbfe; }
+.fq { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 1.2rem; cursor: pointer; font-size: 0.9rem; font-weight: 700; color: var(--ink); user-select: none; }
+.fic { width: 26px; height: 26px; background: var(--bg); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--ink3); font-size: 1rem; font-weight: 800; flex-shrink: 0; transition: all var(--t); }
+.fi2.open .fic { background: var(--blue); color: var(--white); transform: rotate(45deg); }
+.fa { max-height: 0; overflow: hidden; padding: 0 1.2rem; font-size: 0.85rem; color: var(--ink3); line-height: 1.8; transition: max-height 0.38s ease, padding 0.22s ease; }
+.fi2.open .fa { max-height: 180px; padding: 0 1.2rem 1.2rem; }
+
+/* CTA */
+#cta { background: var(--blue); padding: 88px 6%; text-align: center; }
+#cta h2 { color: var(--white); margin-bottom: 0.9rem; }
+#cta .ssub { color: rgba(255,255,255,0.7); margin-bottom: 1.9rem; }
+.ctabtns { display: flex; gap: 0.7rem; justify-content: center; flex-wrap: wrap; }
+.btn-w { background: var(--white); color: var(--blue); }
+.btn-w:hover { background: #e0edff; transform: translateY(-1px); }
+.btn-gh { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,0.4); }
+.btn-gh:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
+
+/* FOOTER */
+footer { background: #0a0f1e; color: rgba(255,255,255,0.6); padding: 60px 6% 26px; }
+.fg2 { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr; gap: 2.25rem; margin-bottom: 44px; }
+.fbrand { font-size: 1.2rem; font-weight: 800; color: var(--white); margin-bottom: 0.7rem; display: block; }
+.fbrand em { color: #93c5fd; font-style: normal; }
+.fdesc { font-size: 0.82rem; line-height: 1.8; margin-bottom: 1.1rem; max-width: 230px; }
+.soc { display: flex; gap: 0.45rem; }
+.sl { width: 34px; height: 34px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: rgba(255,255,255,0.6); font-size: 0.9rem; transition: all var(--t); }
+.sl:hover { background: var(--blue); border-color: var(--blue); color: var(--white); }
+.fcol h4 { font-size: 0.82rem; font-weight: 800; color: var(--white); margin-bottom: 0.9rem; }
+.fcol ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+.fcol ul a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.8rem; transition: color var(--t); }
+.fcol ul a:hover { color: var(--white); }
+.nli { width: 100%; padding: 9px 13px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.11); border-radius: 8px; color: var(--white); font-family: 'Cairo', sans-serif; font-size: 0.82rem; outline: none; transition: border-color var(--t); margin-bottom: 0.45rem; }
+.nli::placeholder { color: rgba(255,255,255,0.3); }
+.nli:focus { border-color: rgba(255,255,255,0.3); }
+.nlb { width: 100%; padding: 9px; background: var(--blue); border: none; border-radius: 8px; color: var(--white); font-family: 'Cairo', sans-serif; font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: background var(--t); }
+.nlb:hover { background: var(--blue-d); }
+.fbot { max-width: 1180px; margin: 0 auto; border-top: 1px solid rgba(255,255,255,0.07); padding-top: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.78rem; }
+.fblinks { display: flex; gap: 1.25rem; }
+.fblinks a { color: rgba(255,255,255,0.4); text-decoration: none; transition: color var(--t); }
+.fblinks a:hover { color: var(--white); }
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+  .lg { grid-template-columns: repeat(3,1fr); }
+  .fg2 { grid-template-columns: 1fr 1fr 1fr; }
+  .fg2 > :first-child { grid-column: 1/-1; }
+}
+@media (max-width: 900px) {
+  .hero-in { grid-template-columns: 1fr; text-align: center; }
+  .sub { margin: 0 auto 1.9rem; }
+  .hbtns { justify-content: center; }
+  .hstats { justify-content: center; }
+  .ag { grid-template-columns: 1fr; }
+  .cpane.on { grid-template-columns: 1fr; }
+  .fg { grid-template-columns: repeat(2,1fr); }
+  .tg { grid-template-columns: repeat(2,1fr); }
+  .pg { grid-template-columns: 1fr; max-width: 340px; }
+  .nav-links { display: none; }
+  .nt { display: flex; }
+}
+@media (max-width: 620px) {
+  section { padding: 60px 5%; }
+  .lg { grid-template-columns: repeat(2,1fr); }
+  .fg { grid-template-columns: 1fr; }
+  .tg { grid-template-columns: 1fr; }
+  .fg2 { grid-template-columns: 1fr; }
+  .mrow { grid-template-columns: repeat(2,1fr); }
+  .fbot { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="logo" href="#">Lingo<em>Rise</em></a>
+  <ul class="nav-links">
+    <li><a href="#about">عن المنصة</a></li>
+    <li><a href="#levels">المستويات</a></li>
+    <li><a href="#features">المميزات</a></li>
+    <li><a href="#pricing">الأسعار</a></li>
+  </ul>
+  <a href="#" class="btn btn-o" style="margin-right:auto;">تسجيل الدخول</a>
+  <a href="#" class="btn btn-p" style="margin-right:0.6rem;">ابدأ مجانًا</a>
+  <button class="nt" id="nt" aria-label="قائمة">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mob" id="mob">
+  <a href="#about" onclick="closeMob()">عن المنصة</a>
+  <a href="#levels" onclick="closeMob()">المستويات</a>
+  <a href="#features" onclick="closeMob()">المميزات</a>
+  <a href="#pricing" onclick="closeMob()">الأسعار</a>
+  <a href="#" onclick="closeMob()">ابدأ مجانًا</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-in">
+    <div>
+      <div class="tag"><span class="dot"></span> +500 متعلم نشط</div>
+      <h1>تعلّم الإنجليزية<br><b>بثقة حقيقية</b></h1>
+      <p class="sub">خمسة مستويات مدروسة، محتوى تفاعلي  ابدأ من أي مستوى وتقدّم بوتيرتك.</p>
+      <div class="hbtns">
+        <a href="#levels" class="btn btn-p" style="font-size:0.97rem;padding:11px 26px;">ابدأ مجانًا</a>
+        <a href="#courses" class="btn btn-o" style="font-size:0.97rem;padding:11px 26px;">استكشف المستويات</a>
+      </div>
+      <div class="hstats">
+        <div class="hstat"><strong>500+</strong><span>درس مصور</span></div>
+        <div class="hstat"><strong>4.9 ★</strong><span>تقييم المستخدمين</span></div>
+        <div class="hstat"><strong>400</strong><span>شهادة مُصدَرة</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="ctop">
+        <div class="av">👨‍🎓</div>
+        <div><strong>تقدّمك في الرحلة</strong><span>5 مستويات · يُحدَّث تلقائيًا</span></div>
+      </div>
+      <div class="plist">
+        <div class="prow"><div class="pl"><span>Beginner</span><b>100%</b></div><div class="pt"><div class="pf g" style="width:100%"></div></div></div>
+        <div class="prow"><div class="pl"><span>Elementary</span><b>78%</b></div><div class="pt"><div class="pf" style="width:78%"></div></div></div>
+        <div class="prow"><div class="pl"><span>Intermediate</span><b>45%</b></div><div class="pt"><div class="pf" style="width:45%"></div></div></div>
+        <div class="prow"><div class="pl"><span>Upper-Intermediate</span><b>10%</b></div><div class="pt"><div class="pf y" style="width:10%"></div></div></div>
+        <div class="prow"><div class="pl"><span>Advanced</span><b>0%</b></div><div class="pt"><div class="pf" style="width:0%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="ag">
+      <div>
+        <div class="sh" style="text-align:right;margin-bottom:1.8rem;">
+          <div class="stag">عن المنصة</div>
+          <h2 style="margin-top:0.6rem;">تعلّم بأسلوب <b>يناسبك</b></h2>
+          <p class="ssub" style="margin:0;text-align:right;">منصة ذكية تُقدّم تجربة مخصصة لكل متعلم، من الأساسيات حتى الاحتراف الكامل.</p>
+        </div>
+        <div class="afeats">
+          <div class="af"><div class="afico">🎯</div><div class="aft"><h4>تعلّم مُخصَّص</h4><p>المنهج يتكيّف مع مستواك وسرعتك بناءً على أدائك.</p></div></div>
+          <div class="af"><div class="afico">🧠</div><div class="aft"><h4>مبني على العلم</h4><p>مناهج مصممة على أساس علم الأعصاب لأعلى معدل استيعاب.</p></div></div>
+          <div class="af"><div class="afico">🌍</div><div class="aft"><h4>محادثة مع ناطقين</h4><p>جلسات مع معلمين متخصصين لتطبيق ما تعلّمته.</p></div></div>
+          <div class="af"><div class="afico">📊</div><div class="aft"><h4>تتبّع تقدّمك</h4><p>لوحة تحكم تُظهر إحصائياتك وخطة التعلم القادمة.</p></div></div>
+        </div>
+      </div>
+      <div class="avis">
+        <div class="sk"><span class="ico">📖</span> مهارة القراءة <span class="lv">متقدم</span></div>
+        <div class="sk"><span class="ico">🎧</span> مهارة الاستماع <span class="lv">متوسط</span></div>
+        <div class="sk"><span class="ico">🗣️</span> مهارة المحادثة <span class="lv">متوسط</span></div>
+        <div class="sk"><span class="ico">✍️</span> مهارة الكتابة <span class="lv">مبتدئ</span></div>
+        <div class="sk"><span class="ico">📝</span> القواعد النحوية <span class="lv">متقدم</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEVELS -->
+<section id="levels">
+  <div class="wrap">
+    <div class="sh">
+      <div class="stag">المستويات</div>
+      <h2>خمسة مستويات، <b>رحلة واحدة</b></h2>
+      <p class="ssub">كل مستوى مبني على السابق مع محتوى غني وشهادة في النهاية</p>
+    </div>
+    <div class="lg">
+      <div class="lc"><div class="lbar" style="background:#22c55e"></div><div class="lnum">LEVEL 01</div><div class="lico">🌱</div><div class="lname">Beginner</div><div class="ldesc">ابدأ من الصفر بطريقة ممتعة وسهلة.</div><ul class="lskills"><li>الحروف والأصوات</li><li>مفردات يومية</li><li>جمل قصيرة</li><li>التحية والتعارف</li></ul><button class="lbtn">ابدأ المستوى</button></div>
+      <div class="lc"><div class="lbar" style="background:#3b82f6"></div><div class="lnum">LEVEL 02</div><div class="lico">📘</div><div class="lname">Elementary</div><div class="ldesc">بنِ أساسًا قويًا في القواعد والمفردات.</div><ul class="lskills"><li>الأزمنة الأساسية</li><li>الأسئلة والنفي</li><li>وصف الأشخاص</li><li>التسوق والسفر</li></ul><button class="lbtn">ابدأ المستوى</button></div>
+      <div class="lc"><div class="lbar" style="background:#8b5cf6"></div><div class="lnum">LEVEL 03</div><div class="lico">🧩</div><div class="lname">Intermediate</div><div class="ldesc">تحدّث بعمق وفهم المحادثات الطبيعية.</div><ul class="lskills"><li>الأزمنة المتقدمة</li><li>التعبير عن الرأي</li><li>فهم المقالات</li><li>محادثات عمل</li></ul><button class="lbtn">ابدأ المستوى</button></div>
+      <div class="lc"><div class="lbar" style="background:#f59e0b"></div><div class="lnum">LEVEL 04</div><div class="lico">⚡</div><div class="lname">Upper-Int.</div><div class="ldesc">تعبير طلق في المواقف المهنية.</div><ul class="lskills"><li>الأسلوب الأكاديمي</li><li>مفردات متقدمة</li><li>النقاش والإقناع</li><li>الكتابة المحترفة</li></ul><button class="lbtn">ابدأ المستوى</button></div>
+      <div class="lc"><div class="lbar" style="background:#ef4444"></div><div class="lnum">LEVEL 05</div><div class="lico">🏆</div><div class="lname">Advanced</div><div class="ldesc">إتقان تام. تفكير كالناطق الأصلي.</div><ul class="lskills"><li>التعابير الاصطلاحية</li><li>الفروق الدقيقة</li><li>الكتابة الإبداعية</li><li>IELTS / TOEFL</li></ul><button class="lbtn">ابدأ المستوى</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="wrap">
+    <div class="sh">
+      <div class="stag">تفاصيل الكورسات</div>
+      <h2>محتوى <b>شامل ومتكامل</b></h2>
+      <p class="ssub">فيديوهات، تمارين، اختبارات، وتتبع تقدّم دقيق</p>
+    </div>
+    <div class="tabs">
+      <button class="tab on" onclick="st('b',this)">🌱 Beginner</button>
+      <button class="tab" onclick="st('e',this)">📘 Elementary</button>
+      <button class="tab" onclick="st('i',this)">🧩 Intermediate</button>
+      <button class="tab" onclick="st('u',this)">⚡ Upper-Int.</button>
+      <button class="tab" onclick="st('a',this)">🏆 Advanced</button>
+    </div>
+
+    <div id="pb" class="cpane on">
+      <div class="pi">
+        <h3>🌱 Beginner Level</h3>
+        <p>للمبتدئين تمامًا. حروف، نطق، مفردات أساسية، وجمل يومية.</p>
+        <div class="mrow"><div class="mbox"><strong>40</strong><span>فيديو</span></div><div class="mbox"><strong>120</strong><span>تمرين</span></div><div class="mbox"><strong>8</strong><span>اختبار</span></div><div class="mbox"><strong>6h</strong><span>مدة</span></div></div>
+        <div class="ml">
+          <div class="mr"><span>🎬</span><div><h5>الحروف والأصوات</h5><small>12 فيديو · 45 دقيقة</small></div><span class="mbadge">مجاني</span></div>
+          <div class="mr"><span>📝</span><div><h5>المفردات الأساسية</h5><small>10 فيديو · 40 دقيقة</small></div><span class="mbadge">مشترك</span></div>
+          <div class="mr"><span>🗣️</span><div><h5>جمل يومية</h5><small>8 فيديو · 35 دقيقة</small></div><span class="mbadge">مشترك</span></div>
+          <div class="mr"><span>✅</span><div><h5>اختبار المستوى</h5><small>اختبار شامل</small></div><span class="mbadge">مشترك</span></div>
+        </div>
+      </div>
+      <div class="ps">
+        <h4>🎯 تتبّع التقدّم</h4>
+        <div class="psteps">
+          <div class="pstep"><div class="sth"><span>📖 المفردات</span><span>100%</span></div><div class="tr"><div class="fi" style="width:100%"></div></div></div>
+          <div class="pstep"><div class="sth"><span>🎧 الاستماع</span><span>85%</span></div><div class="tr"><div class="fi" style="width:85%"></div></div></div>
+          <div class="pstep"><div class="sth"><span>✍️ الكتابة</span><span>70%</span></div><div class="tr"><div class="fi" style="width:70%"></div></div></div>
+          <div class="pstep"><div class="sth"><span>🗣️ المحادثة</span><span>55%</span></div><div class="tr"><div class="fi" style="width:55%"></div></div></div>
+          <div class="pstep"><div class="sth"><span>📝 القواعد</span><span>90%</span></div><div class="tr"><div class="fi" style="width:90%"></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="pe" class="cpane">
+      <div class="pi"><h3>📘 Elementary Level</h3><p>بناء قواعد قوية في اللغة. أزمنة، وصف، ومواقف متنوعة.</p><div class="mrow"><div class="mbox"><strong>55</strong><span>فيديو</span></div><div class="mbox"><strong>160</strong><span>تمرين</span></div><div class="mbox"><strong>10</strong><span>اختبار</span></div><div class="mbox"><strong>9h</strong><span>مدة</span></div></div><div class="ml"><div class="mr"><span>🎬</span><div><h5>الأزمنة الأساسية</h5><small>15 فيديو · 60 دقيقة</small></div><span class="mbadge">مشترك</span></div><div class="mr"><span>📝</span><div><h5>الوصف والصفات</h5><small>12 فيديو · 50 دقيقة</small></div><span class="mbadge">مشترك</span></div><div class="mr"><span>🛒</span><div><h5>التسوق والسفر</h5><small>10 فيديو · 45 دقيقة</small></div><span class="mbadge">مشترك</span></div></div></div>
+      <div class="ps"><h4>🎯 تتبّع التقدّم</h4><div class="psteps"><div class="pstep"><div class="sth"><span>📖 المفردات</span><span>75%</span></div><div class="tr"><div class="fi" style="width:75%"></div></div></div><div class="pstep"><div class="sth"><span>🎧 الاستماع</span><span>60%</span></div><div class="tr"><div class="fi" style="width:60%"></div></div></div><div class="pstep"><div class="sth"><span>📝 القواعد</span><span>80%</span></div><div class="tr"><div class="fi" style="width:80%"></div></div></div></div></div>
+    </div>
+
+    <div id="pi2" class="cpane">
+      <div class="pi"><h3>🧩 Intermediate Level</h3><p>المستوى الفاصل. تحدّث عن مواضيع معقدة واكتب بشكل احترافي.</p><div class="mrow"><div class="mbox"><strong>70</strong><span>فيديو</span></div><div class="mbox"><strong>200</strong><span>تمرين</span></div><div class="mbox"><strong>12</strong><span>اختبار</span></div><div class="mbox"><strong>12h</strong><span>مدة</span></div></div><div class="ml"><div class="mr"><span>🎬</span><div><h5>الأزمنة المتقدمة</h5><small>18 فيديو · 70 دقيقة</small></div><span class="mbadge">مشترك</span></div><div class="mr"><span>🎙️</span><div><h5>المحادثة الطلقة</h5><small>15 فيديو · 65 دقيقة</small></div><span class="mbadge">مشترك</span></div></div></div>
+      <div class="ps"><h4>🎯 تتبّع التقدّم</h4><div class="psteps"><div class="pstep"><div class="sth"><span>📖 المفردات</span><span>45%</span></div><div class="tr"><div class="fi" style="width:45%"></div></div></div><div class="pstep"><div class="sth"><span>🎧 الاستماع</span><span>40%</span></div><div class="tr"><div class="fi" style="width:40%"></div></div></div><div class="pstep"><div class="sth"><span>📝 القواعد</span><span>55%</span></div><div class="tr"><div class="fi" style="width:55%"></div></div></div></div></div>
+    </div>
+
+    <div id="pu" class="cpane">
+      <div class="pi"><h3>⚡ Upper-Intermediate</h3><p>أسلوب أكاديمي ومهني، كتابة محترفة، ومفردات متقدمة.</p><div class="mrow"><div class="mbox"><strong>85</strong><span>فيديو</span></div><div class="mbox"><strong>250</strong><span>تمرين</span></div><div class="mbox"><strong>15</strong><span>اختبار</span></div><div class="mbox"><strong>16h</strong><span>مدة</span></div></div><div class="ml"><div class="mr"><span>📄</span><div><h5>الكتابة الأكاديمية</h5><small>20 فيديو · 80 دقيقة</small></div><span class="mbadge">مشترك</span></div><div class="mr"><span>💼</span><div><h5>الإنجليزية المهنية</h5><small>18 فيديو · 75 دقيقة</small></div><span class="mbadge">مشترك</span></div></div></div>
+      <div class="ps"><h4>🎯 تتبّع التقدّم</h4><div class="psteps"><div class="pstep"><div class="sth"><span>📖 المفردات</span><span>20%</span></div><div class="tr"><div class="fi" style="width:20%"></div></div></div><div class="pstep"><div class="sth"><span>✍️ الكتابة</span><span>15%</span></div><div class="tr"><div class="fi" style="width:15%"></div></div></div></div></div>
+    </div>
+
+    <div id="pa" class="cpane">
+      <div class="pi"><h3>🏆 Advanced Level</h3><p>القمة. تعابير اصطلاحية، لهجات، كتابة إبداعية، وتحضير IELTS/TOEFL.</p><div class="mrow"><div class="mbox"><strong>100</strong><span>فيديو</span></div><div class="mbox"><strong>300</strong><span>تمرين</span></div><div class="mbox"><strong>20</strong><span>اختبار</span></div><div class="mbox"><strong>20h</strong><span>مدة</span></div></div><div class="ml"><div class="mr"><span>🏅</span><div><h5>IELTS Preparation</h5><small>25 فيديو · 90 دقيقة</small></div><span class="mbadge">Pro</span></div><div class="mr"><span>✒️</span><div><h5>الكتابة الإبداعية</h5><small>20 فيديو · 80 دقيقة</small></div><span class="mbadge">Pro</span></div></div></div>
+      <div class="ps"><h4>🎯 تتبّع التقدّم</h4><div class="psteps"><div class="pstep"><div class="sth"><span>المستوى العام</span><span>0%</span></div><div class="tr"><div class="fi" style="width:0%"></div></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <div class="sh">
+      <div class="stag">المميزات</div>
+      <h2>كل ما تحتاجه <b>في مكان واحد</b></h2>
+      <p class="ssub">منصة متكاملة لتجعل رحلة تعلّمك أسهل وأسرع</p>
+    </div>
+    <div class="fg">
+      <div class="fc"><div class="ico">🎮</div><h3>تعلّم تفاعلي</h3><p>دروس وألعاب لغوية تجعل التعلم تجربة ممتعة لا تُنسى.</p></div>
+      <div class="fc"><div class="ico">🧪</div><h3>اختبارات ذكية</h3><p>اختبارات تكيّفية تُقيّم مستواك وتُحدد نقاط القوة والضعف.</p></div>
+      
+      <div class="fc"><div class="ico">💬</div><h3>دعم مباشر 24/7</h3><p>فريق دعم دائمًا متاح للإجابة على أسئلتك.</p></div>
+      <div class="fc"><div class="ico">📱</div><h3>تعلّم في أي مكان</h3><p>تطبيق موبايل يتيح التعلم بدون إنترنت أثناء التنقل.</p></div>
+      
+    </div>
+  </div>
+</section>
+
+ 
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="sh">
+      <div class="stag">الأسعار</div>
+      <h2>خطط تناسب <b>الجميع</b></h2>
+      <p class="ssub">ابدأ مجانًا ثم اختر الخطة التي تناسب طموحك</p>
+    </div>
+    <div class="ptog">
+      <span class="tl on" id="lm">شهري</span>
+      <div class="sw" id="sw" onclick="tp()"></div>
+      <span class="tl" id="ly">سنوي</span>
+      <span class="spill">وفّر 40%</span>
+    </div>
+    <div class="pg">
+      <div class="pc">
+        <div class="pn">المجاني</div>
+        <div class="pp"><sup>$</sup>0</div>
+        <div class="pper">للأبد</div>
+        <ul class="pfs">
+          <li><span class="ck">✓</span> مستوى Beginner كامل</li>
+          <li><span class="ck">✓</span> 20 فيديو مجاني</li>
+          <li><span class="ck">✓</span> اختبار تحديد المستوى</li>
+          <li><span class="xk">✗</span> باقي المستويات</li>
+          <li><span class="xk">✗</span> شهادة معتمدة</li>
+        </ul>
+        <button class="pbtn">ابدأ مجانًا</button>
+      </div>
+      <div class="pc pop">
+        <div class="poplbl">🌟 الأكثر شيوعًا</div>
+        <div class="pn">الاحترافي</div>
+        <div class="pp"><sup>$</sup><span id="pp">19</span></div>
+        <div class="pper">/ شهريًا</div>
+        <ul class="pfs">
+          <li><span class="ck">✓</span> جميع المستويات الخمسة</li>
+          <li><span class="ck">✓</span> 500+ فيديو وتمرين</li>
+          <li><span class="ck">✓</span> شهادات معتمدة</li>
+          <li><span class="ck">✓</span> دعم مباشر 24/7</li>
+          <li><span class="ck">✓</span> مساعد AI</li>
+        </ul>
+        <button class="pbtn">اشترك الآن</button>
+      </div>
+      <div class="pc">
+        <div class="pn">المؤسسي</div>
+        <div class="pp"><sup>$</sup><span id="ep">49</span></div>
+        <div class="pper">/ شهريًا · 10 مستخدمين</div>
+        <ul class="pfs">
+          <li><span class="ck">✓</span> كل مميزات احترافي</li>
+          <li><span class="ck">✓</span> لوحة تحكم للمؤسسة</li>
+          <li><span class="ck">✓</span> تقارير تفصيلية</li>
+          <li><span class="ck">✓</span> مدير حساب مخصص</li>
+          <li><span class="ck">✓</span> API Integration</li>
+        </ul>
+        <button class="pbtn">تواصل معنا</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sh">
+      <div class="stag">أسئلة شائعة</div>
+      <h2>لديك <b>أسئلة؟</b></h2>
+      <p class="ssub">إجابات على أكثر الأسئلة شيوعًا</p>
+    </div>
+    <div class="fl">
+      <div class="fi2"><div class="fq" onclick="faq(this)"><span>من أي مستوى أبدأ؟</span><div class="fic">+</div></div><div class="fa">ابدأ باختبار تحديد المستوى المجاني. يستغرق 10 دقائق ويُحدد مستواك بدقة.</div></div>
+      <div class="fi2"><div class="fq" onclick="faq(this)"><span>هل يمكنني الإلغاء في أي وقت؟</span><div class="fic">+</div></div><div class="fa">نعم، يمكنك الإلغاء في أي وقت دون رسوم إضافية.</div></div>
+      <div class="fi2"><div class="fq" onclick="faq(this)"><span>كم من الوقت أحتاج يوميًا؟</span><div class="fic">+</div></div><div class="fa">15 إلى 30 دقيقة يوميًا تكفي. الدروس قصيرة ومركّزة لتناسب الجداول المزدحمة.</div></div>
+      <div class="fi2"><div class="fq" onclick="faq(this)"><span>هل الشهادات معتمدة دوليًا؟</span><div class="fic">+</div></div><div class="fa">نعم، معترف بها من مؤسسات عالمية ويمكن إضافتها مباشرة لـ LinkedIn.</div></div>
+      <div class="fi2"><div class="fq" onclick="faq(this)"><span>هل يمكنني التعلم بدون إنترنت؟</span><div class="fic">+</div></div><div class="fa">نعم! التطبيق يتيح تحميل الدروس مسبقًا والاستماع إليها في أي وقت.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="wrap" style="max-width:580px;">
+    <div class="stag" style="background:rgba(255,255,255,0.15);color:#fff;border-color:rgba(255,255,255,0.2);">انضم اليوم</div>
+    <h2 style="color:#fff;margin-top:0.7rem;">جاهز لتغيير مستقبلك؟</h2>
+    <p class="ssub">انضم لأكثر من 500 متعلم. لا بطاقة ائتمان. لا التزام.</p>
+    <div class="ctabtns">
+      <a href="#levels" class="btn btn-w" style="font-size:0.97rem;padding:11px 26px;">ابدأ مجانًا</a>
+      <a href="#about" class="btn btn-gh" style="font-size:0.97rem;padding:11px 26px;">تعرّف أكثر</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fg2">
+    <div>
+      <span class="fbrand">Lingo<em>Rise</em> 🌟</span>
+      <p class="fdesc">منصة تعليم الإنجليزية الأكثر تطورًا. من الصفر إلى الاحتراف.</p>
+      <div class="soc"><a class="sl" href="#">📘</a><a class="sl" href="#">🐦</a><a class="sl" href="#">📸</a><a class="sl" href="#">▶️</a></div>
+    </div>
+    <div class="fcol"><h4>المنصة</h4><ul><li><a href="#about">عن المنصة</a></li><li><a href="#levels">المستويات</a></li><li><a href="#courses">الكورسات</a></li><li><a href="#features">المميزات</a></li><li><a href="#pricing">الأسعار</a></li></ul></div>
+    <div class="fcol"><h4>الدعم</h4><ul><li><a href="#faq">الأسئلة الشائعة</a></li><li><a href="#">مركز المساعدة</a></li><li><a href="#">تواصل معنا</a></li><li><a href="#">الشراكات</a></li></ul></div>
+    <div class="fcol"><h4>قانوني</h4><ul><li><a href="#">سياسة الخصوصية</a></li><li><a href="#">شروط الاستخدام</a></li><li><a href="#">سياسة الإرجاع</a></li></ul></div>
+    <div class="fcol"><h4>النشرة البريدية</h4><p style="font-size:0.8rem;line-height:1.7;margin-bottom:0.65rem;">نصائح أسبوعية وعروض حصرية.</p><input class="nli" type="email" placeholder="بريدك الإلكتروني"><button class="nlb">اشترك</button></div>
+  </div>
+  <div class="fbot">
+    <p>© 2026 LingoRise. جميع الحقوق محفوظة.</p>
+    <div class="fblinks"><a href="#">الخصوصية</a><a href="#">الشروط</a><a href="#">ملفات تعريف الارتباط</a></div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  window.addEventListener('scroll', () => document.getElementById('nav').classList.toggle('sc', scrollY > 20));
+
+  // Mobile menu
+  const nt = document.getElementById('nt'), mob = document.getElementById('mob');
+  nt.addEventListener('click', () => {
+    mob.classList.toggle('open');
+    const s = nt.querySelectorAll('span'), o = mob.classList.contains('open');
+    s[0].style.transform = o ? 'rotate(45deg) translate(4px,4px)' : '';
+    s[1].style.opacity = o ? '0' : '';
+    s[2].style.transform = o ? 'rotate(-45deg) translate(4px,-4px)' : '';
+  });
+  function closeMob() { mob.classList.remove('open'); nt.querySelectorAll('span').forEach(s => { s.style.transform = ''; s.style.opacity = ''; }); }
+
+  // Course tabs
+  const paneMap = { b: 'pb', e: 'pe', i: 'pi2', u: 'pu', a: 'pa' };
+  function st(id, btn) {
+    document.querySelectorAll('.cpane').forEach(p => p.classList.remove('on'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+    document.getElementById(paneMap[id]).classList.add('on');
+    btn.classList.add('on');
+  }
+
+  // FAQ
+  function faq(el) {
+    const item = el.parentElement, was = item.classList.contains('open');
+    document.querySelectorAll('.fi2.open').forEach(i => i.classList.remove('open'));
+    if (!was) item.classList.add('open');
+  }
+
+  // Pricing toggle
+  let yr = false;
+  function tp() {
+    yr = !yr;
+    document.getElementById('sw').classList.toggle('on', yr);
+    document.getElementById('pp').textContent = yr ? 11 : 19;
+    document.getElementById('ep').textContent = yr ? 29 : 49;
+    document.getElementById('lm').classList.toggle('on', !yr);
+    document.getElementById('ly').classList.toggle('on', yr);
+  }
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
